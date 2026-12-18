@@ -22,15 +22,23 @@ CXXFLAGS=-O2 -fPIC -pthread --static -Wreturn-type
 CXX=g++
 OBJECTS:=run_rubik.o rubik.o
 
-.PHONY: all clean
+.PHONY: all check check-full clean
 
 all: $(TARGET)
 
 $(TARGET): run_rubik.o rubik.o
 	$(CXX) $(CXXFLAGS) -o $@ $(OBJECTS)
 
-%.o: %.cpp %.h
+%.o: %.cpp run_rubik.h
 	$(CXX) $(CXXFLAGS) -c $< 
+
+# Quick test, a few seconds
+check: $(TARGET)
+	sh tests/check.sh
+
+# Also runs -q and -f to the end, a few minutes
+check-full: $(TARGET)
+	sh tests/check.sh full
 
 clean:
 	rm -f *.o $(TARGET)

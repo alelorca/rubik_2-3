@@ -108,7 +108,7 @@ int ipow(const ind& base, const ind_v::size_type& exp){
 gnumeric operation_to_omap(const ind_v& v){
   // Built within lcn and ginac libraries
   gnumeric opermap=0;
-  int coefficient=1;
+  gnumeric coefficient=1;
   for ( ind_v::size_type i = 0; i != v.size(); i++ ){
     opermap += v[i]*coefficient;
     coefficient *= ngen;
@@ -450,7 +450,13 @@ int write_heading(const string& filename, const bool& writetofile){
   } else {
     cout << infoline << endl;
   }
-  if (writetofile) file.close();
+  if (writetofile){
+    file.close();
+    if ( !file ) {
+      cerr << "[Error: cannot write to " << filename << "]" << endl;
+      exit(1);
+    }
+  }
   return 0;  
 }
 /*
@@ -488,7 +494,13 @@ int write_description(const arrayte& lte, const string& filename,
       cout << infoline << endl;
     }
   }
-  if (writetofile) file.close();
+  if (writetofile){
+    file.close();
+    if ( !file ) {
+      cerr << "[Error: cannot write to " << filename << "]" << endl;
+      exit(1);
+    }
+  }
   return 0;  
 }
 int write_description(const arraytc& ltc, const string& filename,
@@ -519,7 +531,13 @@ int write_description(const arraytc& ltc, const string& filename,
       cout << infoline << endl;
     }
   }
-  if (writetofile) file.close();
+  if (writetofile){
+    file.close();
+    if ( !file ) {
+      cerr << "[Error: cannot write to " << filename << "]" << endl;
+      exit(1);
+    }
+  }
   return 0;  
 }
 /*
@@ -535,7 +553,7 @@ string format_heading(){
   const string column_pad = " ";
   const string omap = "#Operation"; 
   const string map = "Turn_id";
-  string::size_type omap_pad_sz = 10, map_pad_sz = 9,
+  string::size_type omap_pad_sz = 11, map_pad_sz = 9,
     sequence_pad_sz = 38, family_id_pad_sz = 9, notation_pad_sz = 39;
 
   // Some test before printing integers right aligned
@@ -579,7 +597,7 @@ string format_entry(const Turn_Description& td){
   const string column_pad = " ";
   const string omap = itos((td.entry).omap); 
   const string map = itos((td.entry).permutation_id);
-  string::size_type omap_pad_sz = 10, map_pad_sz = 9,
+  string::size_type omap_pad_sz = 11, map_pad_sz = 9,
     sequence_pad_sz = 38, family_id_pad_sz = 9, notation_pad_sz = 39;
 
   // Some test before printing integers right aligned
@@ -1087,7 +1105,15 @@ int generate_rotations(const int& rot_stylecode,
 			<< "beginning compose_description]" << endl;
       bool writetofile = ( outputfile == "" ) ? 0 : 1;
       if ( ilevel == 0 ){
-	if ( writetofile ) file.open(outputfile.c_str(),ofstream::out);
+	if ( writetofile ){
+	  // Truncate any previous content, the writers below append
+	  file.open(outputfile.c_str(),ofstream::out);
+	  file.close();
+	  if ( !file ){
+	    cerr << "[Error: cannot write to " << outputfile << "]" << endl;
+	    exit(1);
+	  }
+	}
 	write_heading(outputfile, writetofile);
       }
       if ( debug ) cout << "[generate_rotations: beginning write_level]" << endl;

@@ -28,6 +28,9 @@
 #include <iostream> // Controls input output and end of line
 #include <string> // string: its member functions
 #include <cctype> // To include the isdigit and other functions
+#include <cerrno> // To detect out of range numbers
+#include <climits> // INT_MAX, INT_MIN
+#include <cstdlib> // strtol
 // #include <vector>  // To form vectors
 // #include <list>  // To form lists
 // #include <stdexcept> // To have exceptions (i.e. out of range)
@@ -101,7 +104,20 @@ int main(int argc, char *argv[]){
     if ( iter == iter_begin ){
     rot_style=*iter;
     iter++;
-    rot_level=atoi((*iter).c_str());
+    if ( iter == linetoparse.end() ){
+      cerr << "[Error: option " << rot_style << " needs a number]" << endl;
+      return 1;
+    }
+    char *end;
+    errno=0;
+    const long value=strtol((*iter).c_str(),&end,10);
+    if ( end == (*iter).c_str() || *end != '\0' || errno == ERANGE
+	 || value > INT_MAX-1 || value < INT_MIN ){
+      cerr << "[Error: option " << rot_style << " needs a number, got '"
+	   << *iter << "']" << endl;
+      return 1;
+    }
+    rot_level=value;
     break;
     }
   }
