@@ -67,7 +67,148 @@ one-directional quarter-turn permutations will be
 +Z &=(alfo)(bigp)(qrst)
 \end{align}
 
+Besides these, the program uses the following symbols:
+\begin{itemize}
+\item $-X$, $-Y$ and $-Z$ are the quarter turns in the opposite
+  direction, for example $-X=(adcb)(iwnt)(jxoq)$.
+\item $:\!X$, $:\!Y$ and $:\!Z$ are the half turns. For example,
+  $:\!X$ is $(ac)(bd)(in)$ $(jo)(qx)(tw)$.
+\item $E$ is the identity: no move at all, the solved cube.
+\end{itemize}
 
+Hold the cube with $X$ on the left, $Y$ in front and $Z$ on top, so that
+the reference corner is hidden at the back, bottom right. Looking
+straight at a face, $+$ turns it anticlockwise and $-$ clockwise. Note
+that the usual notation for cubes takes clockwise as the plain turn:
 
+\begin{center}
+\begin{tabular}{l|ccc}
+            & Left ($X$) & Front ($Y$) & Top ($Z$) \\ \hline
+$+$         & L$'$ & F$'$ & U$'$ \\
+$-$         & L    & F    & U    \\
+$:$         & L2   & F2   & U2
+\end{tabular}
+\end{center}
+
+\subsection{Sequences are read from right to left}
+A sequence such as \texttt{+Z-Y+X} is a product of operations, so the
+move on the right is done first: $+X$, then $-Y$, and finally $+Z$. The
+order matters: \texttt{+X-Y+Z} leads to a different position.
+
+\section{A worked example}
+The command
+\begin{verbatim}
+./rubik_2^3 -q 3
+\end{verbatim}
+prints, among others, this line (shown here in several rows):
+\begin{verbatim}
+#Operation      139
+Turn_sequence   +Z-Y+X
+Family          3*18
+Turn_id         214861562
+Cycle_notation  (aiq)(bcrhwfoxgvdstnlkjp)
+\end{verbatim}
+
+\paragraph{Reaching the position.} Start from a solved cube and read the
+sequence from right to left:
+\begin{enumerate}
+\item $+X$: left face, a quarter turn anticlockwise (L$'$).
+\item $-Y$: front face, a quarter turn clockwise (F).
+\item $+Z$: top face, a quarter turn anticlockwise (U$'$).
+\end{enumerate}
+
+\paragraph{Following a sticker.} Take the sticker that starts at $a$.
+The turn $+X$ contains $(abcd)$ and takes it to $b$. The turn $-Y$ does
+not move $b$. Finally $+Z$ contains $(bigp)$ and takes it to $i$. This is
+what the cycle $(aiq)$ says: $a \rightarrow i$.
+
+\paragraph{Solving the position.} Undo the last move first. This means
+reading the sequence from left to right, exchanging $+$ and $-$ (a half
+turn is its own inverse):
+\begin{enumerate}
+\item $-Z$: top face, a quarter turn clockwise (U).
+\item $+Y$: front face, a quarter turn anticlockwise (F$'$).
+\item $-X$: left face, a quarter turn clockwise (L).
+\end{enumerate}
+With \texttt{-q} and \texttt{-f} this is also a shortest solution. With
+\texttt{-s} the inverse turns are not allowed as single moves, so the
+solution obtained in this way uses turns outside that set.
+
+\paragraph{The other columns.} The family \texttt{3*18} gives the lengths
+of the two cycles. The operation number reads the sequence as digits in
+base $n$, where $n$ is the number of different turns: 3 for \texttt{-s},
+6 for \texttt{-q} and 9 for \texttt{-f}. The digits are 1 to 3 for $+X$,
+$+Y$, $+Z$, then 4 to 6 for $-X$, $-Y$, $-Z$ and 7 to 9 for the half
+turns. Here
+\begin{equation}
+3\cdot 6^2 + 5\cdot 6 + 1 = 139.
+\end{equation}
+The turn identifier encodes which corner, and in which orientation, is
+in each place. It does not depend on the sequence, so it can be used to
+find the same position in the tables of \texttt{-s}, \texttt{-q} and
+\texttt{-f}.
+
+\section{Results}
+With the reference corner fixed, the other seven can be permuted in any
+way. Each has three orientations, but that of the last one is given by
+the rest. The number of positions is therefore
+\begin{equation}
+7!\cdot 3^6 = 3\,674\,160,
+\end{equation}
+and the program finds all of them. Table~\ref{levels} shows how many need
+exactly a given number of moves.
+
+\begin{table}[!ht]
+\begin{center}
+\begin{tabular}{r|rrr}
+Moves & \texttt{-s} & \texttt{-q} & \texttt{-f} \\ \hline
+0 & 1 & 1 & 1 \\
+1 & 3 & 6 & 9 \\
+2 & 9 & 27 & 54 \\
+3 & 27 & 120 & 321 \\
+4 & 78 & 534 & 1\,847 \\
+5 & 216 & 2\,256 & 9\,992 \\
+6 & 583 & 8\,969 & 50\,136 \\
+7 & 1\,546 & 33\,058 & 227\,536 \\
+8 & 4\,035 & 114\,149 & 870\,072 \\
+9 & 10\,320 & 360\,508 & 1\,887\,748 \\
+10 & 25\,824 & 930\,588 & 623\,800 \\
+11 & 62\,832 & 1\,350\,852 & 2\,644 \\
+12 & 146\,322 & 782\,536 &  \\
+13 & 321\,876 & 90\,280 &  \\
+14 & 635\,632 & 276 &  \\
+15 & 988\,788 &  &  \\
+16 & 958\,176 &  &  \\
+17 & 450\,280 &  &  \\
+18 & 66\,420 &  &  \\
+19 & 1\,192 &  &  \\ \hline
+Total & 3\,674\,160 & 3\,674\,160 & 3\,674\,160
+\end{tabular}
+\end{center}
+\caption{Positions at each distance from the solved cube, for
+  single-direction quarter turns (\texttt{-s}), quarter turns
+  (\texttt{-q}) and full turns (\texttt{-f}).}
+\label{levels}
+\end{table}
+
+So any position can be solved in at most 14 quarter turns, or in at most
+11 moves if half turns count as one. With turns in a single direction,
+19 moves are enough to reach any position. These are the lowest possible
+limits, since some positions do need that many.
+
+\section{How it works}
+The program explores the positions level by level (a breadth-first
+search):
+\begin{enumerate}
+\item Level 0 contains only the solved cube.
+\item Each level is built by applying every allowed turn to all the
+  positions of the previous level.
+\item A position is kept only if its identifier has not been seen before.
+  Otherwise an equal or shorter sequence is already known.
+\item The search ends when a level brings nothing new, or at the level
+  requested.
+\end{enumerate}
+Because the levels are visited in order, the first sequence found for a
+position is always one of the shortest.
 
 \end{document}
