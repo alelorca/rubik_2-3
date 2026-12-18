@@ -6,8 +6,9 @@
 ***********************************************************************
 
 rubik_2^3 is designed as a tool to calculate by brute force all the 
-moves of the Pocket Rubik cube. It also solves any scrambled cube
-configuration by the lowest amount of moves. 
+moves of the Pocket Rubik cube. The full table it prints gives, for
+every cube configuration, a shortest sequence of moves that reaches it
+from the solved cube.
 
 
 ***********************************************************************
@@ -41,6 +42,7 @@ make
 
 and you should see the following output
 
+rubik_2^3 (C) 2009 Alejandro Lorca <alelorca@yahoo.es>
 Goal: to build at most 1 levels of single-direction quarter turns
 Level  0 out of 1 finished.       1 new turns found!
 Level  1 out of 1 finished.       3 new turns found!
@@ -51,10 +53,17 @@ A total of 4 turns were found within 2 families
 --------------------------------------------------------
       4 turn(s) corresponding to the families altogether
 
+To run the automatic tests (a few seconds):
+make check
+
+To also run -q and -f through every level (a few minutes):
+make check-full
+
 ***********************************************************************
 * TUTORIAL: for further info, please consult the documentation at     *
 ***********************************************************************
-rubik_2^3.pdf or in the web https://github.com/alelorca/rubik_2-3
+documentation/tutorial.tex (LaTeX source) or in the web
+https://github.com/alelorca/rubik_2-3
 
 
 Good luck!

@@ -14,12 +14,14 @@
 
 \section{Installation}
 
-If you had experience with this kind of software, issuing the commands
+You need \texttt{make} and the \texttt{g++} compiler. Issuing the command
 \begin{verbatim}
-./configure
 make
 \end{verbatim}
-do the job.
+does the job. To test the result, run
+\begin{verbatim}
+make check
+\end{verbatim}
 \section{Understanding the notation}
 The pocket cube, contrary to the standard cube, does not have a center
 facet in each face that can be used for labelling the orientation and
@@ -27,7 +29,7 @@ therefore establishing a coordinate system.
 
 One is free to choose a corner, from now on the {\sl reference
   corner}, place it into a given position and fix also its
-orientation. This operation defines acoordinate system and permits
+orientation. This operation defines a coordinate system and permits
 only moves in the opposite faces of this cublet.
 
 \begin{figure}[!ht]
@@ -44,7 +46,7 @@ of an opposite face following anticlockwise any of the directions $x$, $y$
 and $z$ (to be identified with given colors of the reference cublet).
 
 The facets of the pocket cube will be named with characters from $a$
-till $x$, following also anticlockwise conventions and beggining from
+till $x$, following also anticlockwise conventions and beginning from
 the corresponding rotation $+X$ in such a way that applying $+X$ to
 the cube moves the facets in the following order
 \begin{equation}

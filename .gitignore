@@ -1,0 +1,13 @@
+# Build output
+*.o
+/rubik_2^3
+
+# Default output files of the -o option
+/style-*_level-*.dat
+
+# LaTeX output
+/documentation/*.aux
+/documentation/*.dvi
+/documentation/*.log
+/documentation/*.pdf
+/documentation/*.ps
