@@ -1138,11 +1138,9 @@ int generate_rotations(const int& rot_stylecode,
     cout << "Level ";
     cout.width(2);
     cout << itos<int>(ilevel);
-    cout.width();
     cout << " out of " << max_level <<" finished. ";
     cout.width(7);
     cout << itos<int>(new_found);
-    cout.width();
     cout << " new turn" << new_what  << " found!" << endl;
 
     // Incrementing the level or finishing
@@ -1184,7 +1182,6 @@ int generate_rotations(const int& rot_stylecode,
     unique_turns += (iter->second).size();
     cout.width(7);
     cout << (iter->second).size();
-    cout.width();
     cout << " turn(s) corresponding to "
 	 << perm_to_fam(map_to_perm(*(iter->second).begin())) << endl;
   }
@@ -1192,7 +1189,6 @@ int generate_rotations(const int& rot_stylecode,
        << endl;
   cout.width(7);
   cout << unique_turns;
-  cout.width();
   cout << " turn(s) corresponding to the families altogether" 
        << endl;
   return 0;
