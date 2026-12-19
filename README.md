@@ -1,7 +1,8 @@
 # rubik_2^3
 
 A C++ program that computes, by brute force, every position of the Pocket
-Rubik's cube (2×2×2) and a shortest sequence of moves that reaches it.
+Rubik's cube (2×2×2) and a shortest sequence of moves that reaches it. It can
+also find a shortest solution of the cube you have in your hands.
 
 It started in 2007 as a hobby and a first personal project in C++: to find the
 shortest solution of the Rubik's cube, restricted to the pocket size so that a
@@ -17,6 +18,9 @@ a separate project in Perl that uses this program to estimate HEPSPEC06 results.
   a half turn counts as one. Some positions do need that many.
 - **Turning the faces in only one direction is enough** to reach every position,
   in at most 19 moves.
+- A method that always finds a shortest solution is known as
+  [God's algorithm](https://en.wikipedia.org/wiki/God%27s_algorithm), and the most
+  moves it ever needs as God's number. For this cube, the program provides both.
 - Up to rotations around a fixed corner there are only **1,224,828 different
   positions**.
 
@@ -65,6 +69,7 @@ cd rubik_2-3
 make
 make check            # quick tests, a few seconds
 ./rubik_2^3 -q 3      # all positions up to 3 quarter turns away
+./rubik_2^3 --solve "(aiq)(bcrhwfoxgvdstnlkjp)"    # solve one position
 ```
 
 `make check-full` also runs the search through every level, which takes a few
@@ -78,6 +83,7 @@ don't have them, remove `--static` from `CXXFLAGS` in the `Makefile`.
 
 ```
 ./rubik_2^3 [-s NUM | -q NUM | -f NUM] [-e] [-o [FILE] | -c] [-d] [-h]
+./rubik_2^3 --solve POSITION [-s | -q | -f]
 ```
 
 | Option | Meaning |
@@ -90,6 +96,7 @@ don't have them, remove `--static` from `CXXFLAGS` in the `Makefile`.
 | `-c`, `--count-only` | do not print the table, only count |
 | `-d`, `--debug` | print progress information (very long) |
 | `-h`, `--help` | show a short help |
+| `--solve POSITION` | find a shortest solution of one position, see [Solving your own cube](#solving-your-own-cube) |
 
 `NUM` is the number of moves (levels) to compute. A negative `NUM` computes
 every level, and so does running the program without `-s`, `-q` or `-f`, which
@@ -148,13 +155,23 @@ So `+Z-Y+X` means L', then F, then U'.
 
 ### Solving your own cube
 
-Write the whole table to a file, follow the stickers of your cube to write its
-cycles, and look for them:
+Follow the stickers of your cube to write its cycles, as in the last column of
+the table, and give them to `--solve`:
 
-```bash
-./rubik_2^3 -q -1 -o table.dat
-grep " (aiq)(bcrhwfoxgvdstnlkjp)$" table.dat
 ```
+$ ./rubik_2^3 --solve "(aiq)(bcrhwfoxgvdstnlkjp)"
+Position: (aiq)(bcrhwfoxgvdstnlkjp)
+Shortest solution: 3 quarter turns
+   1. -Z  U
+   2. +Y  F'
+   3. -X  L
+Turn_sequence (from right to left): -X+Y-Z
+```
+
+Do the moves in the order of the list. There may be other solutions of the same
+length, but **none is shorter**. Add `-f` to count half turns as one move, or `-s`
+to turn in one direction only. Positions that cannot be solved by turning the
+faces are rejected.
 
 The [tutorial](documentation/tutorial.tex) explains step by step how to get the
 cycles from the colors.
@@ -172,6 +189,10 @@ The program explores the positions level by level (a breadth-first search). It
 starts from the solved cube, applies every allowed turn to the positions of the
 last level, and keeps those not seen before. As the levels are visited in order,
 the first sequence found for a position is always one of the shortest.
+
+`--solve` does not need the table. It searches level by level from both ends, the
+given position and the solved cube, until they meet. This takes less than a
+second, and the first meeting gives a shortest solution.
 
 ## Tutorial
 

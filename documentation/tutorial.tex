@@ -16,7 +16,10 @@
 This program started as a hobby: the aim was to find the shortest
 solution of the Rubik's cube. To make the problem small enough for a
 personal computer of 2007, it had to be restricted to the pocket cube, of
-size $2\times2\times2$.
+size $2\times2\times2$. A general method that always finds a shortest
+solution, whatever the position, is known as God's algorithm. The largest
+number of moves that it needs is called God's number. This program
+provides both for the pocket cube.
 
 It was also a first personal project in C++, and an exercise in finding
 the fastest way to do brute force calculations with integers. This later
@@ -171,12 +174,8 @@ find the same position in the tables of \texttt{-s}, \texttt{-q} and
 
 \section{Solving your own cube}
 \label{solving}
-The table can also be used to solve a cube you have in your hands. First
-write the complete table to a file, which takes a few minutes and about
-364~MB of disk:
-\begin{verbatim}
-./rubik_2^3 -q -1 -o table.dat
-\end{verbatim}
+The program can also solve a cube you have in your hands. For this, you
+have to describe it by the cycles of its stickers.
 Table~\ref{corners} lists the three facets of each corner, following
 Fig.~\ref{notation}.
 
@@ -215,17 +214,27 @@ bottom, right, back  & $u$ (bottom), $e$ (right), $m$ (back): reference
   the first cycle. If the sticker is already at home, write nothing.
 \item Repeat this with the first letter in the alphabet not visited yet,
   until there are none left. Leave out the stickers that are at home.
-\item Search for the result in the table. For the example of the previous
-  section:
+\item Give the result to the option \texttt{--solve}. For the example of
+  the previous section:
 \begin{verbatim}
-grep " (aiq)(bcrhwfoxgvdstnlkjp)$" table.dat
+./rubik_2^3 --solve "(aiq)(bcrhwfoxgvdstnlkjp)"
 \end{verbatim}
-\item Take the sequence of that line, read it from left to right and
-  exchange $+$ and $-$, as explained before.
+\item Do the moves in the order of the list that it prints:
+\begin{verbatim}
+Shortest solution: 3 quarter turns
+   1. -Z  U
+   2. +Y  F'
+   3. -X  L
+Turn_sequence (from right to left): -X+Y-Z
+\end{verbatim}
 \end{enumerate}
 
-If nothing is found, some sticker was misread, or the cube was taken
-apart and put together in a way that cannot be solved.
+There may be other solutions of the same length, but none is shorter. By
+default the program counts quarter turns. Add \texttt{-f} to count half
+turns as one move, or \texttt{-s} to use a single direction.
+
+If the program answers with an error, some sticker was misread, or the
+cube was taken apart and put together in a way that cannot be solved.
 
 \section{Results}
 With the reference corner fixed, the other seven can be permuted in any
@@ -273,7 +282,8 @@ Total & 3\,674\,160 & 3\,674\,160 & 3\,674\,160
 So any position can be solved in at most 14 quarter turns, or in at most
 11 moves if half turns count as one. With turns in a single direction,
 19 moves are enough to reach any position. These are the lowest possible
-limits, since some positions do need that many.
+limits, since some positions do need that many: they are God's numbers of
+the pocket cube for each set of moves.
 
 These numbers are also published in the On-Line Encyclopedia of Integer
 Sequences (OEIS). The program confirms the sequences that were already
@@ -307,8 +317,7 @@ them. The number of classes is therefore
 
 The levels count classes when this option is used, while the summary by
 families at the end still counts all the positions. A full run takes about
-half the time and two thirds of the memory. To look for a cube as
-in Section~\ref{solving}, use a table made without \texttt{-e}.
+half the time and two thirds of the memory.
 
 \section{How it works}
 The program explores the positions level by level (a breadth-first
@@ -324,6 +333,14 @@ search):
 \end{enumerate}
 Because the levels are visited in order, the first sequence found for a
 position is always one of the shortest.
+
+The option \texttt{--solve} does not need the whole table. It makes two
+searches of this kind, one from the given position and another one
+backwards from the solved cube, and stops when they meet. If they have
+advanced $m$ and $n$ levels without meeting, there is no solution of
+$m+n$ moves or fewer. The first meeting therefore gives a shortest
+solution. Each search covers about half of the levels, where there are
+still few positions, so it takes less than a second.
 
 \begin{thebibliography}{9}
 \bibitem{A079761} N. J. A. Sloane, Sequence A079761 (half turns count as

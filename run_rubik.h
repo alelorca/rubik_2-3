@@ -103,6 +103,7 @@ std::string format_heading();
 std::string format_entry(const Turn_Description&);
 int write_level(const arraytd&, const std::string&);
 Turn_Entry perm_product(const Turn_Entry&, const Turn_Entry&, arrayfamcycle&);
+ind_v perm_product(const ind_v&, const ind_v&);
 ind_v perm_inverse(const ind_v&);
 ind_v perm_cycles_swap(ind_v);
 int fill_class(Turn_Class&, arrayfamcycle&);
@@ -118,5 +119,6 @@ int get_moves(const arrayte&, arrayte&, arrayte&, arrayfe&, arrayfamcycle&);
 int get_moves(const arraytc&, arraytc&, arraytc&, arrayfe&, arrayfamcycle&);
 int generate_rotations(const int&, const int&, const bool&, const std::string&);
 int run_rubik(const std::string&, int&, const bool&, const std::string&, const bool&);
+int solve_rubik(const std::string&, const std::string&);
 
 #endif

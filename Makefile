@@ -20,13 +20,13 @@ TARGET=rubik_2^3
 CXXFLAGS=-O2 -fPIC -pthread --static -Wreturn-type
 #CXXFLAGS=-O3 --static
 CXX=g++
-OBJECTS:=run_rubik.o rubik.o
+OBJECTS:=run_rubik.o solve.o rubik.o
 
 .PHONY: all check check-full clean
 
 all: $(TARGET)
 
-$(TARGET): run_rubik.o rubik.o
+$(TARGET): $(OBJECTS)
 	$(CXX) $(CXXFLAGS) -o $@ $(OBJECTS)
 
 %.o: %.cpp run_rubik.h

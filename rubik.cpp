@@ -64,12 +64,19 @@ int main(int argc, char *argv[]){
 	 << " [-s NUM || -q NUM || -f NUM] [-e]" 
 	 << " [-o,--outputfile FILE || -c,--count-only]" 
 	 << " [-d,--debug] [-h,--help] " << endl;
+    cout << "       " << linetoparse[0]
+	 << " --solve POSITION [-s || -q || -f]" << endl;
     cout << endl;
     cout << "Options calculation:" << endl;
     cout << "  -s NUM\t where NUM is the # of single-direction quarter turns" << endl;
     cout << "  -q NUM\t where NUM is the # of quarter turns" << endl;
     cout << "  -f NUM\t where NUM is the # of full turns" << endl;
     cout << "  -e\t\t only one turn of each equivalence class (C_3 group)" << endl;
+    cout << endl;
+    cout << "Options solution:" << endl;
+    cout << "  --solve POSITION\t a shortest solution of POSITION, given by the cycles"
+	 << endl;
+    cout << "\t\t\t of its stickers like \"(aiq)(bcrhwfoxgvdstnlkjp)\"" << endl;
     cout << endl;
     cout << "Options I/O:" << endl;
     cout << "  -o,--outputfile FILE\t where FILE contains the turns\' description"
@@ -80,6 +87,28 @@ int main(int argc, char *argv[]){
     return 0;
   }
   
+  // Solving one position, independent from the generation of all of them
+  iter_begin=find(linetoparse.begin(),linetoparse.end(),"--solve");
+  if ( iter_begin != linetoparse.end() ){
+    string style="-q", position;
+    bool found_style=false, found_position=false;
+    for (vector<string>::size_type i=1; i!=linetoparse.size(); i++){
+      const string &arg=linetoparse[i];
+      if ( arg == "--solve" && !found_position && i+1 != linetoparse.size() ){
+	position=linetoparse[++i];
+	found_position=true;
+      } else if ( ( arg == "-s" || arg == "-q" || arg == "-f" ) && !found_style ){
+	style=arg;
+	found_style=true;
+      } else {
+	cerr << "[Error: wrong use of '" << arg << "', it should be: "
+	     << "--solve POSITION [-s || -q || -f]]" << endl;
+	return 1;
+      }
+    }
+    return solve_rubik(style,position);
+  }
+
   // Next, we try to catch the style of rotations, -s, -q or -h 
   // and its value
   const string s="-s", q="-q", f="-f";

@@ -41,6 +41,43 @@ rejects "not a number" -c -q abc
 rejects "trailing garbage" -c -q 3x
 rejects "unwritable output file" -q 1 -o "$TMP/missing/out"
 
+rejects "solve: no position" --solve
+rejects "solve: not a sticker" --solve "(az)"
+rejects "solve: reference corner" --solve "(emu)"
+rejects "solve: broken corner" --solve "(ab)"
+rejects "solve: wrong order" --solve "(aq)"
+rejects "solve: twisted corner" --solve "(aiq)"
+
+# solves NAME STYLE MOVES POSITION: the solution must have MOVES moves, use
+# only the turns of STYLE and bring every sticker of POSITION home
+solves(){
+  "$BIN" --solve "$4" "$2" | awk -v style="$2" -v want="$3" -v pos="$4" '
+    BEGIN {
+      turn["X"] = "(abcd)(itnw)(jqox)"; turn["Y"] = "(awhr)(dvgq)(ijkl)"; turn["Z"] = "(alfo)(bigp)(qrst)"
+      for (f in turn) cycles(turn[f], f)
+      times["+"] = 1; times[":"] = 2; times["-"] = 3
+      cycles(pos, "P"); split("a b c d e f g h i j k l m n o p q r s t u v w x", s, " ")
+      for (i in s) at[s[i]] = go("P", s[i])
+    }
+    function cycles(text, f,   c, n, i, j, l) {
+      n = split(text, c, /[()]+/)
+      for (i = 1; i <= n; i++) { l = length(c[i]); for (j = 1; j <= l; j++) to[f, substr(c[i], j, 1)] = substr(c[i], j % l + 1, 1) }
+    }
+    function go(f, x) { return ((f, x) in to) ? to[f, x] : x }
+    $1 ~ /^[0-9]+\.$/ {
+      moves++; d = substr($2, 1, 1); f = substr($2, 2, 1)
+      if ((style == "-s" && d != "+") || (style == "-q" && d == ":")) bad = 1
+      for (i in s) for (k = 0; k < times[d]; k++) at[s[i]] = go(f, at[s[i]])
+    }
+    END { for (i in s) if (at[s[i]] != s[i]) bad = 1; exit (bad || moves + 0 != want) ? 1 : 0 }'
+  if [ $? -eq 0 ]; then echo "ok   $1"; else echo "FAIL $1"; : > "$TMP/failed"; fi
+}
+solves "solve: solved cube" -q 0 "E"
+solves "solve: example" -q 3 "(aiq)(bcrhwfoxgvdstnlkjp)"
+solves "solve: hardest -s" -s 19 "(akjivdqhw)(bp)(fo)(glr)(st)"
+solves "solve: hardest -q" -q 14 "(alvwighjqrkd)(bto)(cpnsxf)"
+solves "solve: hardest -f" -f 11 "(abfcgdh)(itpnrwk)(jvqosxl)"
+
 levels s-10 -s 3 10 "1 3 9 27 78 216 583 1546 4035 10320 25824"
 levels q-7 -q 6 7 "1 6 27 120 534 2256 8969 33058"
 levels f-6 -f 9 6 "1 9 54 321 1847 9992 50136"
