@@ -197,19 +197,22 @@ second, and the first meeting gives a shortest solution.
 ## Tutorial
 
 The [tutorial](documentation/tutorial.tex) has the complete notation, a worked
-example, the steps to solve a real cube and the details of the results. It is a
-LaTeX source. To build `tutorial.ps` from it:
+example, the steps to solve a real cube and the details of the results. You can
+download it as a PDF from the
+[releases](https://github.com/alelorca/rubik_2-3/releases), or build it from the
+LaTeX source (`ps2pdf` is part of Ghostscript):
 
 ```bash
 cd documentation
 latex tutorial.tex
 latex tutorial.tex
 dvips -o tutorial.ps tutorial.dvi
+ps2pdf tutorial.ps
 ```
 
 ## License
 
-rubik_2^3 version 0.9. Copyright (C) 2007-2008 Alejandro Lorca
+rubik_2^3 version 1.0 (see the [changes](CHANGELOG.md)). Copyright (C) 2007-2008 Alejandro Lorca
 <alelorca@yahoo.es>
 
 rubik_2^3 is free software: you can redistribute it and/or modify it under the
