@@ -77,7 +77,7 @@ make check-full
 ***********************************************************************
 * USAGE                                                               *
 ***********************************************************************
-./rubik_2^3 [-s NUM | -q NUM | -f NUM] [-o [FILE] | -c] [-d] [-h]
+./rubik_2^3 [-s NUM | -q NUM | -f NUM] [-e] [-o [FILE] | -c] [-d] [-h]
 
 Which turns count as one move, and how many moves (levels) to compute:
   -s NUM   single-direction quarter turns: +X +Y +Z
@@ -86,6 +86,13 @@ Which turns count as one move, and how many moves (levels) to compute:
 
 A negative NUM computes every level. Without any of these options the
 program computes every level of -q.
+
+Positions that are the same except for a rotation of the cube:
+  -e       print only one position of each equivalence class. Turning
+           the whole cube around the reference corner takes X to Y, Y to
+           Z and Z to X, so +X, +Y and +Z are equivalent: only +X is
+           shown. There are 1224828 classes instead of 3674160
+           positions, and a full run takes about half the time
 
 Where the table of turns goes (the default is the screen):
   -o, --outputfile [FILE]  write it to FILE, replacing its contents. The
@@ -100,6 +107,7 @@ Examples:
 ./rubik_2^3 -q 3             all positions up to 3 quarter turns away
 ./rubik_2^3 -c -f 6          only count them, up to 6 full turns
 ./rubik_2^3 -q 5 -o out.dat  write the table to out.dat
+./rubik_2^3 -e -q 3          one position of each class, up to 3 turns
 
 ***********************************************************************
 * READING THE OUTPUT                                                  *

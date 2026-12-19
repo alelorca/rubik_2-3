@@ -61,7 +61,7 @@ int main(int argc, char *argv[]){
        iter != linetoparse.end(); iter++ ){
     // Help wanted
     cout << "usage: " << linetoparse[0]
-	 << " [-s NUM || -q NUM || -f NUM]" 
+	 << " [-s NUM || -q NUM || -f NUM] [-e]" 
 	 << " [-o,--outputfile FILE || -c,--count-only]" 
 	 << " [-d,--debug] [-h,--help] " << endl;
     cout << endl;
@@ -69,8 +69,7 @@ int main(int argc, char *argv[]){
     cout << "  -s NUM\t where NUM is the # of single-direction quarter turns" << endl;
     cout << "  -q NUM\t where NUM is the # of quarter turns" << endl;
     cout << "  -f NUM\t where NUM is the # of full turns" << endl;
-    // Not yet implemented, it will change the default behaviour
-    //    cout << "  -e \t\t use equivalence classes under C_3 group" << endl;
+    cout << "  -e\t\t only one turn of each equivalence class (C_3 group)" << endl;
     cout << endl;
     cout << "Options I/O:" << endl;
     cout << "  -o,--outputfile FILE\t where FILE contains the turns\' description"

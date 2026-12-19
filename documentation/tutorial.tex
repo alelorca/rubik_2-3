@@ -170,6 +170,7 @@ find the same position in the tables of \texttt{-s}, \texttt{-q} and
 \texttt{-f}.
 
 \section{Solving your own cube}
+\label{solving}
 The table can also be used to solve a cube you have in your hands. First
 write the complete table to a file, which takes a few minutes and about
 364~MB of disk:
@@ -279,6 +280,35 @@ Sequences (OEIS). The program confirms the sequences that were already
 known for \texttt{-f}~\cite{A079761} and \texttt{-q}~\cite{A079762}. The
 sequence for \texttt{-s}~\cite{A152169} was computed with this program and
 contributed by its author.
+
+\section{Equivalent positions}
+The three faces that turn are alike. Rotating the whole cube by a third of
+a turn around the diagonal through the reference corner takes $X$ to $Y$,
+$Y$ to $Z$ and $Z$ to $X$. These rotations form the group $C_3$. Positions
+that differ only by one of them are equivalent, and they need the same
+number of moves.
+
+With the option \texttt{-e} the program prints only one position of each
+class. For example,
+\begin{verbatim}
+./rubik_2^3 -e -q 1
+\end{verbatim}
+shows \texttt{E}, \texttt{+X} and \texttt{-X}. To get the other members of
+a class, replace $X \rightarrow Y \rightarrow Z \rightarrow X$ in its
+sequence, once and twice: \texttt{+Y+X} also stands for \texttt{+Z+Y} and
+\texttt{+X+Z}.
+
+Most classes have three members, but 162 positions do not change under
+these rotations and are alone in their class. The solved cube is one of
+them. The number of classes is therefore
+\begin{equation}
+\frac{3\,674\,160-162}{3}+162 = 1\,224\,828.
+\end{equation}
+
+The levels count classes when this option is used, while the summary by
+families at the end still counts all the positions. A full run takes about
+half the time and two thirds of the memory. To look for a cube as
+in Section~\ref{solving}, use a table made without \texttt{-e}.
 
 \section{How it works}
 The program explores the positions level by level (a breadth-first
