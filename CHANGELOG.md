@@ -1,5 +1,12 @@
 # Changes
 
+## 1.0.1 (December 2026)
+
+- The program compiles without warnings on recent versions of `g++`.
+- The copyright years are up to date.
+
+The program works exactly as in 1.0, with the same output and speed.
+
 ## 1.0 (December 2026)
 
 ### New
