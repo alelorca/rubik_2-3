@@ -35,6 +35,11 @@ from the solved cube.
 ***********************************************************************
 make
 
+You need make and the g++ compiler. The program is linked statically. On
+some systems the static libraries are separate packages (in Fedora:
+glibc-static and libstdc++-static). If you don't have them, remove
+--static from CXXFLAGS in the Makefile.
+
 ***********************************************************************
 * TEST OF INSTALLATION: run the following command in your terminal    *
 ***********************************************************************
@@ -118,7 +123,21 @@ turn clockwise and : is a half turn. In the usual notation:
 
 To solve a position, read its sequence from LEFT TO RIGHT and swap + and
 -. For the line above that is -Z, then +Y, then -X. The tutorial follows
-this example step by step and shows the names of the stickers.
+this example step by step and shows the names of the stickers. It also
+explains how to find the line of a cube you have in your hands.
+
+The line of the solved cube (E) has no Family and no Cycle_notation,
+because no sticker moves.
+
+Every run ends with a summary that groups the positions by family. This
+one comes from ./rubik_2^3 -c -s 1
+
+A total of 4 turns were found within 2 families
+      1 turn(s) corresponding to 
+      3 turn(s) corresponding to 4^3
+
+The line with no name is the family of the solved cube. The other says
+that 3 positions (+X, +Y and +Z) consist of three cycles of 4 stickers.
 
 ***********************************************************************
 * TIME AND OUTPUT SIZE                                                *

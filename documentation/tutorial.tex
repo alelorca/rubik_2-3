@@ -23,14 +23,14 @@ does the job. To test the result, run
 make check
 \end{verbatim}
 \section{Understanding the notation}
-The pocket cube, contrary to the standard cube, does not have a center
+The pocket cube, unlike the standard cube, does not have a center
 facet in each face that can be used for labelling the orientation and
 therefore establishing a coordinate system. 
 
 One is free to choose a corner, from now on the {\sl reference
   corner}, place it into a given position and fix also its
 orientation. This operation defines a coordinate system and permits
-only moves in the opposite faces of this cublet.
+only moves of the faces opposite to this cublet.
 
 \begin{figure}[!ht]
 \begin{center}
@@ -46,20 +46,21 @@ of an opposite face following anticlockwise any of the directions $x$, $y$
 and $z$ (to be identified with given colors of the reference cublet).
 
 The facets of the pocket cube will be named with characters from $a$
-till $x$, following also anticlockwise conventions and beginning from
+to $x$, following also anticlockwise conventions and beginning from
 the corresponding rotation $+X$ in such a way that applying $+X$ to
 the cube moves the facets in the following order
 \begin{equation}
 a \rightarrow b, b \rightarrow c, c \rightarrow d, d \rightarrow a.
 \end{equation}
 
-Such permutation can be written in a shorthand notation like
+Such a permutation can be written in a shorthand notation like
 \begin{equation}
 (abcd).
 \end{equation}
 
-As the reader has probably realized, the move $+X$ also involve facet
-displacement on front and top the cube in Fig.\ref{notation}. The complete basic
+As the reader has probably realized, the move $+X$ also displaces
+facets on the front, top, back and bottom of the cube in
+Fig.~\ref{notation}. The complete basic
 one-directional quarter-turn permutations will be
 \begin{align}
 +X &=(abcd)(itnw)(jqox)\\
@@ -147,6 +148,63 @@ The turn identifier encodes which corner, and in which orientation, is
 in each place. It does not depend on the sequence, so it can be used to
 find the same position in the tables of \texttt{-s}, \texttt{-q} and
 \texttt{-f}.
+
+\section{Solving your own cube}
+The table can also be used to solve a cube you have in your hands. First
+write the complete table to a file, which takes a few minutes and about
+364~MB of disk:
+\begin{verbatim}
+./rubik_2^3 -q -1 -o table.dat
+\end{verbatim}
+Table~\ref{corners} lists the three facets of each corner, following
+Fig.~\ref{notation}.
+
+\begin{table}[!ht]
+\begin{center}
+\begin{tabular}{l|l}
+Corner & Facets \\ \hline
+top, left, front     & $q$ (top), $a$ (left), $i$ (front) \\
+top, left, back      & $t$ (top), $b$ (left), $o$ (back) \\
+top, right, back     & $s$ (top), $f$ (right), $p$ (back) \\
+top, right, front    & $r$ (top), $g$ (right), $l$ (front) \\
+bottom, left, front  & $w$ (bottom), $d$ (left), $j$ (front) \\
+bottom, left, back   & $x$ (bottom), $c$ (left), $n$ (back) \\
+bottom, right, front & $v$ (bottom), $h$ (right), $k$ (front) \\
+bottom, right, back  & $u$ (bottom), $e$ (right), $m$ (back): reference
+\end{tabular}
+\end{center}
+\caption{The facets of each corner.}
+\label{corners}
+\end{table}
+
+\begin{enumerate}
+\item Hold the cube in any way and do not turn it as a whole until the
+  end. The corner at the bottom, right and back is the reference corner.
+  Its three stickers tell the colors that the bottom, right and back
+  faces will have when solved.
+\item The colors of the top, left and front faces are the opposite ones.
+  In most cubes the opposite colors are white and yellow, red and orange,
+  and blue and green.
+\item Now every sticker has a home. For example, the home of $a$ belongs
+  to the sticker with the color of the left face, on the corner piece
+  that has the colors of the top, left and front faces.
+\item Write $a$, look for the sticker whose home is $a$ and write the
+  letter of the place where it is now. Then look for the sticker whose
+  home is that letter, and go on until you come back to $a$. This closes
+  the first cycle. If the sticker is already at home, write nothing.
+\item Repeat this with the first letter in the alphabet not visited yet,
+  until there are none left. Leave out the stickers that are at home.
+\item Search for the result in the table. For the example of the previous
+  section:
+\begin{verbatim}
+grep " (aiq)(bcrhwfoxgvdstnlkjp)$" table.dat
+\end{verbatim}
+\item Take the sequence of that line, read it from left to right and
+  exchange $+$ and $-$, as explained before.
+\end{enumerate}
+
+If nothing is found, some sticker was misread, or the cube was taken
+apart and put together in a way that cannot be solved.
 
 \section{Results}
 With the reference corner fixed, the other seven can be permuted in any
