@@ -212,7 +212,7 @@ ps2pdf tutorial.ps
 
 ## License
 
-rubik_2^3 version 1.0 (see the [changes](CHANGELOG.md)). Copyright (C) 2007-2008 Alejandro Lorca
+rubik_2^3 version 1.0 (see the [changes](CHANGELOG.md)). Copyright (C) 2007-2026 Alejandro Lorca
 <alelorca@yahoo.es>
 
 rubik_2^3 is free software: you can redistribute it and/or modify it under the

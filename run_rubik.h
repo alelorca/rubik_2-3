@@ -2,7 +2,7 @@
 #define GUARD_run_rubik_h
 /*
  This file is part of rubik_2^3
- Copyright (C) 2008 Alejandro Lorca <alelorca@yahoo.es>
+ Copyright (C) 2007-2026 Alejandro Lorca <alelorca@yahoo.es>
  
  rubik_2^3 is free software: you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
