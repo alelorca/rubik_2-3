@@ -12,6 +12,20 @@
 \date{\today}
 \maketitle
 
+\section{Introduction}
+This program started as a hobby: the aim was to find the shortest
+solution of the Rubik's cube. To make the problem small enough for a
+personal computer of 2007, it had to be restricted to the pocket cube, of
+size $2\times2\times2$.
+
+It was also a first personal project in C++, and an exercise in finding
+the fastest way to do brute force calculations with integers. This later
+suggested another use: to benchmark a single core of a CPU. The idea was
+to have a substitute that runs in a few minutes, instead of having to run
+HEPSPEC06, a benchmark widely used in scientific computing clusters. The
+default compiler options in the \texttt{Makefile} were chosen with that
+comparison in mind.
+
 \section{Installation}
 
 You need \texttt{make} and the \texttt{g++} compiler. Issuing the command

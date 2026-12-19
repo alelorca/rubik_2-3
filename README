@@ -10,6 +10,13 @@ moves of the Pocket Rubik cube. The full table it prints gives, for
 every cube configuration, a shortest sequence of moves that reaches it
 from the solved cube.
 
+It started in 2007 as a hobby and a first personal project in C++: to
+find the shortest solution of the Rubik cube, restricted to the pocket
+size so that a personal computer could handle it. As it is a brute force
+calculation with integers, it was later also considered as a benchmark
+of a single CPU core that takes a few minutes, instead of having to run
+HEPSPEC06, widely used in scientific computing clusters.
+
 
 ***********************************************************************
 * GNU GENERAL PUBLIC LICENSE                                          *
