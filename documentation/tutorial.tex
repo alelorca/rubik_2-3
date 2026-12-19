@@ -196,6 +196,12 @@ So any position can be solved in at most 14 quarter turns, or in at most
 19 moves are enough to reach any position. These are the lowest possible
 limits, since some positions do need that many.
 
+These numbers are also published in the On-Line Encyclopedia of Integer
+Sequences (OEIS). The program confirms the sequences that were already
+known for \texttt{-f}~\cite{A079761} and \texttt{-q}~\cite{A079762}. The
+sequence for \texttt{-s}~\cite{A152169} was computed with this program and
+contributed by its author.
+
 \section{How it works}
 The program explores the positions level by level (a breadth-first
 search):
@@ -210,5 +216,17 @@ search):
 \end{enumerate}
 Because the levels are visited in order, the first sequence found for a
 position is always one of the shortest.
+
+\begin{thebibliography}{9}
+\bibitem{A079761} N. J. A. Sloane, Sequence A079761 (half turns count as
+  one move), The On-Line Encyclopedia of Integer Sequences, 2003.\\
+  \texttt{https://oeis.org/A079761}
+\bibitem{A079762} N. J. A. Sloane, Sequence A079762 (half turns count as
+  two moves), The On-Line Encyclopedia of Integer Sequences, 2003.\\
+  \texttt{https://oeis.org/A079762}
+\bibitem{A152169} A. Lorca, Sequence A152169 (one-way quarter turns), The
+  On-Line Encyclopedia of Integer Sequences, 2008.\\
+  \texttt{https://oeis.org/A152169}
+\end{thebibliography}
 
 \end{document}

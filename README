@@ -133,6 +133,13 @@ about 400 MB of memory, and the whole table takes about 364 MB.
   -f         11        3674160
 
 The last level is the largest number of moves that any position needs.
+
+The number of positions at each level is published in the On-Line
+Encyclopedia of Integer Sequences (OEIS):
+  -f  https://oeis.org/A079761  already known, confirmed by this program
+  -q  https://oeis.org/A079762  already known, confirmed by this program
+  -s  https://oeis.org/A152169  computed with this program
+
 Start with -c or with a small NUM.
 
 ***********************************************************************
