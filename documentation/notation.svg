@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 274 380" width="274" height="380" role="img" aria-label="Names of the 24 stickers and of the faces X (left), Y (front) and Z (top)">
+<!-- Made from notation.eps, part of rubik_2^3, GPL v3 or later -->
+<rect width="274" height="380" fill="#fff"/>
+<g stroke="#000" stroke-width="0.6" stroke-linecap="round">
+<line x1="91.3" y1="192.5" x2="91.3" y2="283.2"/>
+<line x1="47.4" y1="205.2" x2="91.3" y2="281.8"/>
+<line x1="47.4" y1="114.5" x2="47.4" y2="205.2"/>
+<line x1="47.5" y1="114.5" x2="91.4" y2="191.0"/>
+<line x1="91.3" y1="191.1" x2="91.3" y2="281.8"/>
+<line x1="46.7" y1="160.9" x2="90.7" y2="237.4"/>
+<line x1="68.6" y1="151.4" x2="68.6" y2="242.1"/>
+<line x1="179.0" y1="167.7" x2="91.2" y2="191.1"/>
+<line x1="179.2" y1="168.4" x2="179.2" y2="259.1"/>
+<line x1="136.7" y1="179.7" x2="136.7" y2="270.4"/>
+<line x1="178.9" y1="214.0" x2="91.1" y2="237.4"/>
+<line x1="91.3" y1="191.1" x2="91.3" y2="281.8"/>
+<line x1="179.5" y1="258.6" x2="91.7" y2="282.0"/>
+<line x1="228.8" y1="155.6" x2="272.8" y2="232.2"/>
+<line x1="228.8" y1="64.9" x2="228.8" y2="155.6"/>
+<line x1="228.9" y1="64.8" x2="272.9" y2="141.4"/>
+<line x1="272.8" y1="141.4" x2="272.8" y2="232.2"/>
+<line x1="228.2" y1="111.2" x2="272.1" y2="187.8"/>
+<line x1="250.1" y1="101.8" x2="250.1" y2="192.5"/>
+<line x1="135.3" y1="90.7" x2="47.5" y2="114.1"/>
+<line x1="135.8" y1="91.5" x2="179.7" y2="168.1"/>
+<line x1="157.7" y1="127.7" x2="69.9" y2="151.1"/>
+<line x1="92.1" y1="102.7" x2="136.1" y2="179.2"/>
+<line x1="136.7" y1="277.8" x2="49.0" y2="301.2"/>
+<line x1="137.2" y1="278.6" x2="181.2" y2="355.2"/>
+<line x1="159.1" y1="314.8" x2="71.3" y2="338.2"/>
+<line x1="93.6" y1="289.8" x2="137.5" y2="366.4"/>
+<line x1="48.8" y1="301.6" x2="92.7" y2="378.2"/>
+<line x1="180.8" y1="356.3" x2="93.0" y2="379.7"/>
+<line x1="88.3" y1="0.4" x2="0.5" y2="23.8"/>
+<line x1="88.5" y1="1.1" x2="88.5" y2="91.8"/>
+<line x1="46.0" y1="12.5" x2="46.0" y2="103.2"/>
+<line x1="88.2" y1="46.8" x2="0.4" y2="70.2"/>
+<line x1="0.6" y1="23.8" x2="0.6" y2="114.5"/>
+<line x1="88.7" y1="91.3" x2="0.9" y2="114.7"/>
+</g>
+<line x1="21.2" y1="211.5" x2="68.5" y2="199.2" stroke="#000" stroke-width="1.9"/><polygon points="18.3,212.2 29.0,213.6 27.0,205.8"/>
+<line x1="114.0" y1="77.6" x2="114.0" y2="140.0" stroke="#000" stroke-width="1.9"/><polygon points="114.0,74.6 110.0,84.6 118.0,84.6"/>
+<line x1="168.3" y1="279.4" x2="136.7" y2="225.1" stroke="#000" stroke-width="1.9"/><polygon points="169.8,281.9 168.2,271.3 161.3,275.3"/>
+<g font-family="Times New Roman, Times, serif">
+<text x="75.7" y="195.3" font-size="14" fill="#008f00">a</text>
+<text x="54.5" y="158.5" font-size="14" fill="#008f00">b</text>
+<text x="51.6" y="198.1" font-size="14" fill="#008f00">c</text>
+<text x="74.3" y="242.1" font-size="14" fill="#008f00">d</text>
+<text x="109.7" y="210.9" font-size="14" fill="#bf6100">i</text>
+<text x="157.9" y="195.3" font-size="14" fill="#bf6100">l</text>
+<text x="109.7" y="259.1" font-size="14" fill="#bf6100">j</text>
+<text x="159.4" y="243.5" font-size="14" fill="#bf6100">k</text>
+<text x="99.8" y="165.5" font-size="14" fill="#0000ff">q</text>
+<text x="143.8" y="152.8" font-size="14" fill="#0000ff">r</text>
+<text x="125.3" y="114.5" font-size="14" fill="#0000ff">s</text>
+<text x="77.1" y="125.9" font-size="14" fill="#0000ff">t</text>
+<text x="235.9" y="110.3" font-size="14" fill="#ffd600">f</text>
+<text x="260.0" y="145.7" font-size="14" fill="#ffd600">g</text>
+<text x="258.6" y="195.3" font-size="14" fill="#ffd600">h</text>
+<text x="235.9" y="157.0" font-size="14" fill="#ffd600">e</text>
+<text x="123.9" y="303.0" font-size="14" fill="#000000">u</text>
+<text x="143.8" y="344.2" font-size="14" fill="#000000">v</text>
+<text x="101.2" y="354.1" font-size="14" fill="#000000">w</text>
+<text x="77.1" y="315.8" font-size="14" fill="#000000">x</text>
+<text x="170.7" y="278.9" font-size="16" fill="#000000">Y</text>
+<text x="119.6" y="80.9" font-size="16" fill="#000000">Z</text>
+<text x="27.5" y="202.4" font-size="16" fill="#000000">X</text>
+<text x="65.8" y="32.3" font-size="14" fill="#d10000">p</text>
+<text x="64.4" y="79.1" font-size="14" fill="#d10000">m</text>
+<text x="19.0" y="43.6" font-size="14" fill="#d10000">o</text>
+<text x="19.0" y="90.4" font-size="14" fill="#d10000">n</text>
+</g>
+</svg>
