@@ -22,7 +22,13 @@ It was also a first personal project in C++, and an exercise in finding
 the fastest way to do brute force calculations with integers. This later
 suggested another use: to benchmark a single core of a CPU. The idea was
 to have a substitute that runs in a few minutes, instead of having to run
-HEPSPEC06, a benchmark widely used in scientific computing clusters. The
+HEPSPEC06, a benchmark widely used in scientific computing clusters.
+
+That idea became a separate project, Benchmark
+Rubik\_2\textasciicircum 3~\cite{benchmark}. It is a wrapper written in
+Perl that downloads, compiles and runs this program, and turns the time
+it takes into an estimate of the HEPSPEC06 result. It can also run several
+copies at once to see how a computer scales with its number of cores. The
 default compiler options in the \texttt{Makefile} were chosen with that
 comparison in mind.
 
@@ -299,6 +305,8 @@ position is always one of the shortest.
 \bibitem{A152169} A. Lorca, Sequence A152169 (one-way quarter turns), The
   On-Line Encyclopedia of Integer Sequences, 2008.\\
   \texttt{https://oeis.org/A152169}
+\bibitem{benchmark} A. Lorca, Benchmark Rubik\_2\textasciicircum 3.\\
+  \texttt{https://github.com/alelorca/benchmark\_rubik\_2-3}
 \end{thebibliography}
 
 \end{document}
